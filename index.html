@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScoreX90 Creator Dashboard</title>
+  <meta name="description" content="ScoreX90 football content dashboard for Instagram posts, live scores, fixtures, standings, transfers and captions." />
+  <style>
+    :root{
+      --bg:#070B14;--panel:#0E1626;--panel2:#121D31;--text:#F4F7FB;--muted:#9BA9BD;
+      --brand:#00E5FF;--accent:#F6C945;--danger:#FF4668;--ok:#35E08F;--line:rgba(255,255,255,.09);
+      --shadow:0 18px 60px rgba(0,0,0,.35);--radius:22px;
+    }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,rgba(0,229,255,.16),transparent 32%),linear-gradient(180deg,#070B14,#09111F);font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;color:var(--text)}
+    a{color:var(--brand)} button,input,select,textarea{font:inherit} .wrap{max-width:1220px;margin:auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(7,11,20,.96),rgba(7,11,20,.72));backdrop-filter:blur(14px);padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--brand),#244CFF);display:grid;place-items:center;font-weight:900;color:#05101c;box-shadow:0 0 40px rgba(0,229,255,.25);overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}.title h1{font-size:19px;margin:0}.title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .pill{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:9px 12px;color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.card,.box{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.card{padding:15px}.card b{display:block;font-size:24px;margin-top:8px}.card span{color:var(--muted);font-size:13px}.box{padding:18px;margin-bottom:18px}.box h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:8px}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}select,input{width:100%;border:1px solid var(--line);background:#0B1322;color:var(--text);border-radius:14px;padding:11px 12px;outline:none}button{border:0;border-radius:14px;padding:11px 14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--brand),#4D7CFF);color:#06101c}.btn2{background:#172338;color:var(--text);border:1px solid var(--line)}.btnAccent{background:linear-gradient(135deg,var(--accent),#FF8A00);color:#161000}.list{display:grid;gap:10px}.item{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.teams{font-weight:900}.meta{color:var(--muted);font-size:13px;margin-top:5px}.score{font-size:18px;font-weight:900;color:var(--accent);white-space:nowrap}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);background:rgba(0,229,255,.08);color:var(--brand);padding:5px 9px;border-radius:999px;font-size:12px;margin:3px}.news{display:grid;gap:10px}.news a{text-decoration:none;color:var(--text)}.news small{color:var(--muted)}textarea{width:100%;min-height:150px;border:1px solid var(--line);background:#0B1322;color:var(--text);border-radius:18px;padding:13px;resize:vertical;direction:rtl}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.ltr{direction:ltr;text-align:left}.empty{color:var(--muted);text-align:center;padding:22px}.footer{color:var(--muted);font-size:12px;text-align:center;margin:28px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{background:#101A2B;color:var(--muted);border:1px solid var(--line);padding:8px 10px;border-radius:999px}.tab.active{color:#06101c;background:var(--brand)}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}.wrap{padding:14px}}
+    @media(max-width:520px){.controls{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}.score{font-size:16px}.box{padding:14px}.title h1{font-size:17px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo" id="logoBox">SX</div><div class="title"><h1>ScoreX90 Creator Dashboard</h1><p>Live scores • Fixtures • Standings • Transfers • Captions</p></div></div>
+      <div class="pill" id="clock">Africa/Casablanca</div>
+    </header>
+
+    <div class="cards">
+      <div class="card"><span>مباريات اليوم</span><b id="statFixtures">—</b></div>
+      <div class="card"><span>Live الآن</span><b id="statLive">—</b></div>
+      <div class="card"><span>أفكار Posts</span><b id="statIdeas">12</b></div>
+    </div>
+
+    <div class="grid">
+      <main>
+        <section class="box">
+          <h2>⚽ مباريات اليوم / Résultats live</h2>
+          <div class="controls">
+            <select id="leagueSelect"></select>
+            <input id="dateInput" type="date" />
+            <button onclick="loadFixtures()">جلب المباريات</button>
+            <button class="btn2" onclick="loadLive()">Live فقط</button>
+          </div>
+          <div id="fixtures" class="list"><div class="empty">اضغط “جلب المباريات”.</div></div>
+        </section>
+
+        <section class="box">
+          <h2>🏆 ترتيب الدوريات</h2>
+          <div class="controls">
+            <select id="standingLeague"></select>
+            <input id="seasonInput" value="2026" />
+            <button onclick="loadStandings()">جلب الترتيب</button>
+            <button class="btn2" onclick="copyStandingsPost()">Caption للترتيب</button>
+          </div>
+          <div id="standings" class="list"><div class="empty">اختار league وجلب الترتيب.</div></div>
+        </section>
+
+        <section class="box">
+          <h2>🔁 أخبار الانتقالات</h2>
+          <div class="controls">
+            <input id="transferPlayer" placeholder="مثال: Hakimi / Mbappe" />
+            <button onclick="loadTransfers()">بحث Transfer</button>
+            <button class="btn2" onclick="quickPlayer('Hakimi')">Hakimi</button>
+            <button class="btn2" onclick="quickPlayer('Mbappe')">Mbappé</button>
+          </div>
+          <div id="transfers" class="list"><div class="empty">بحث باسم لاعب.</div></div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="box">
+          <h2>📰 News مصادر سريعة</h2>
+          <div class="tabs">
+            <button class="tab active" onclick="setNews('morocco')">Morocco</button>
+            <button class="tab" onclick="setNews('transfers')">Transfers</button>
+            <button class="tab" onclick="setNews('hakimi')">Hakimi</button>
+            <button class="tab" onclick="setNews('mbappe')">Mbappé</button>
+          </div>
+          <div id="news" class="news"></div>
+        </section>
+
+        <section class="box">
+          <h2>✨ Generate Post Idea</h2>
+          <div class="controls" style="grid-template-columns:1fr 1fr">
+            <select id="postLang"><option value="ar">العربية</option><option value="fr">Français</option></select>
+            <select id="postType"><option>Matchday</option><option>Full-time</option><option>Breaking News</option><option>Transfer</option><option>Poll</option></select>
+          </div>
+          <textarea id="postOutput" placeholder="هنا غادي يخرج caption + hashtags"></textarea>
+          <div class="toolbar" style="margin-top:10px"><button class="btnAccent" onclick="generateIdea()">ولد فكرة</button><button class="btn2" onclick="copyPost()">Copy</button></div>
+        </section>
+
+        <section class="box">
+          <h2>👑 لاعبين للمتابعة</h2>
+          <div class="toolbar">
+            <button class="btn2" onclick="playerIdea('Hakimi')">Hakimi</button><button class="btn2" onclick="playerIdea('Mbappé')">Mbappé</button><button class="btn2" onclick="playerIdea('Messi')">Messi</button><button class="btn2" onclick="playerIdea('Ronaldo')">Ronaldo</button>
+          </div>
+          <p class="meta">استعمل هاد الأزرار باش تولد post سريع على لاعب.</p>
+        </section>
+      </aside>
+    </div>
+
+    <div class="footer">ScoreX90 — ضع logo.png بجانب index.html باش يبان اللوغو. API key تبقى مخفية فـ Vercel Environment Variables.</div>
+  </div>
+
+<script>
+const LEAGUES = [
+  {name:'World Cup 2026', id:1, season:2026},
+  {name:'Champions League', id:2, season:2026},
+  {name:'Premier League', id:39, season:2026},
+  {name:'La Liga', id:140, season:2026},
+  {name:'Botola Pro Morocco', id:200, season:2026}
+];
+const TEAMS = ['Morocco national team','PSG','Real Madrid','Barcelona','Man City'];
+const $ = id => document.getElementById(id);
+function init(){
+  const today = new Date().toISOString().slice(0,10); $('dateInput').value=today;
+  for(const sel of [$('leagueSelect'),$('standingLeague')]) sel.innerHTML = LEAGUES.map(l=>`<option value="${l.id}" data-season="${l.season}">${l.name}</option>`).join('');
+  setInterval(()=>{$('clock').textContent = new Intl.DateTimeFormat('fr-MA',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Casablanca'}).format(new Date())},1000);
+  const img = new Image(); img.src='logo.png'; img.onload=()=>{$('logoBox').innerHTML='<img src="logo.png" alt="ScoreX90 logo">'};
+  setNews('morocco');
+}
+async function api(path){ const r=await fetch(path); if(!r.ok){throw new Error(await r.text())} return r.json(); }
+function leagueSeason(sel){ const opt=sel.options[sel.selectedIndex]; return {league:sel.value, season:opt.dataset.season || $('seasonInput').value}; }
+async function loadFixtures(){
+  $('fixtures').innerHTML='<div class="empty">Loading...</div>'; const {league,season}=leagueSeason($('leagueSelect')); const date=$('dateInput').value;
+  try{ const data=await api(`/api/football?type=fixtures&league=${league}&season=${season}&date=${date}`); renderFixtures(data.response||[]); }
+  catch(e){ $('fixtures').innerHTML=`<div class="empty">خطأ: ${e.message}</div>`; }
+}
+async function loadLive(){
+  $('fixtures').innerHTML='<div class="empty">Loading live...</div>';
+  try{ const data=await api(`/api/football?type=live`); renderFixtures(data.response||[]); }
+  catch(e){ $('fixtures').innerHTML=`<div class="empty">خطأ: ${e.message}</div>`; }
+}
+function renderFixtures(games){
+  $('statFixtures').textContent=games.length; $('statLive').textContent=games.filter(g=>['1H','2H','HT','ET','P'].includes(g.fixture?.status?.short)).length;
+  if(!games.length){ $('fixtures').innerHTML='<div class="empty">ما كاين حتى match فهاد الاختيار.</div>'; return; }
+  $('fixtures').innerHTML=games.map(g=>{ const h=g.teams.home, a=g.teams.away, goals=g.goals; const status=g.fixture.status.short; const time=new Date(g.fixture.date).toLocaleString('fr-MA',{timeZone:'Africa/Casablanca',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}); return `<div class="item"><div class="row"><div><div class="teams">${h.name} vs ${a.name}</div><div class="meta">${g.league.name} • ${time} • ${status}</div></div><div class="score">${goals.home ?? '-'} - ${goals.away ?? '-'}</div></div><div><span class="tag" onclick="makeMatchPost('${h.name}','${a.name}','${goals.home ?? ''}','${goals.away ?? ''}','${status}')">Post</span></div></div>` }).join('');
+}
+async function loadStandings(){
+  $('standings').innerHTML='<div class="empty">Loading...</div>'; const {league}=leagueSeason($('standingLeague')); const season=$('seasonInput').value;
+  try{ const data=await api(`/api/football?type=standings&league=${league}&season=${season}`); const rows=data.response?.[0]?.league?.standings?.[0]||[]; renderStandings(rows); }
+  catch(e){ $('standings').innerHTML=`<div class="empty">خطأ: ${e.message}</div>`; }
+}
+function renderStandings(rows){
+  if(!rows.length){ $('standings').innerHTML='<div class="empty">ما لقيناش standings. تأكد من season/league id.</div>'; return; }
+  $('standings').innerHTML=rows.slice(0,12).map(r=>`<div class="item"><div class="row"><div><b>#${r.rank} ${r.team.name}</b><div class="meta">Played ${r.all.played} • W ${r.all.win} D ${r.all.draw} L ${r.all.lose}</div></div><div class="score">${r.points} pts</div></div></div>`).join('');
+}
+async function loadTransfers(){
+  const q=$('transferPlayer').value.trim(); if(!q) return; $('transfers').innerHTML='<div class="empty">Searching...</div>';
+  try{ const data=await api(`/api/football?type=transfers&player=${encodeURIComponent(q)}`); const rows=data.response||[]; $('transfers').innerHTML = rows.length ? rows.slice(0,8).map(p=>`<div class="item"><b>${p.player.name}</b>${(p.transfers||[]).slice(0,3).map(t=>`<div class="meta">${t.date||''}: ${t.teams?.out?.name||'?'} → ${t.teams?.in?.name||'?'} • ${t.type||''}</div>`).join('')}</div>`).join('') : '<div class="empty">ما لقينا حتى transfer.</div>'; }
+  catch(e){ $('transfers').innerHTML=`<div class="empty">خطأ: ${e.message}</div>`; }
+}
+function quickPlayer(n){$('transferPlayer').value=n;loadTransfers()}
+function setNews(topic){ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); event?.target?.classList.add('active'); const queries={morocco:'Morocco national team football',transfers:'football transfers latest',hakimi:'Achraf Hakimi football',mbappe:'Kylian Mbappe football'}; const q=queries[topic]; const url=`https://news.google.com/search?q=${encodeURIComponent(q)}&hl=fr&gl=MA&ceid=MA:fr`; $('news').innerHTML=`<div class="item"><a target="_blank" href="${url}"><b>Google News: ${q}</b><br><small>فتح المصدر وخذ العنوان، ومن بعد ولد caption هنا.</small></a></div><div class="item"><a target="_blank" href="https://www.fotmob.com/"><b>FotMob</b><br><small>Lineups, stats, ratings, live match momentum.</small></a></div><div class="item"><a target="_blank" href="https://www.onefootball.com/"><b>OneFootball</b><br><small>Breaking news + transfers.</small></a></div>`; }
+function generateIdea(){ const lang=$('postLang').value, type=$('postType').value; const ar = `🔥 ${type} | ScoreX90\n\nشنو رأيكم فهاد الخبر/الماتش؟ عطينا توقعك فالكومونتير 👇\n\n✅ معلومة سريعة\n📊 رقم مهم\n💬 سؤال للجمهور\n\n#ScoreX90 #Football #كرة_القدم #المغرب #UCL #LaLiga #PremierLeague`; const fr = `🔥 ${type} | ScoreX90\n\nVotre avis ? Dites-nous en commentaire 👇\n\n✅ Info rapide\n📊 Stat clé\n💬 Question aux fans\n\n#ScoreX90 #Football #Maroc #UCL #LaLiga #PremierLeague`; $('postOutput').value = lang==='ar'?ar:fr; }
+function makeMatchPost(h,a,gh,ga,status){ $('postType').value = status==='FT'?'Full-time':'Matchday'; const score = gh!==''?`${gh}-${ga}`:'vs'; $('postOutput').value = `⚽ ${h} ${score} ${a}\n\nواش تتوقعو شكون يكون نجم المباراة؟ 👀\n\nتابعونا للمزيد من الأخبار والنتائج.\n\n#ScoreX90 #Football #${h.replaceAll(' ','')} #${a.replaceAll(' ','')}`; window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); }
+function playerIdea(name){ $('postOutput').value = `🚨 ${name} تحت الأضواء!\n\nشنو رأيكم فمستواه مؤخراً؟ واش باقي قادر يصنع الفارق؟ 👀\n\n#ScoreX90 #Football #${name.replaceAll(' ','')} #كرة_القدم`; }
+function copyPost(){ navigator.clipboard.writeText($('postOutput').value); alert('Copied'); }
+function copyStandingsPost(){ $('postOutput').value = `🏆 آخر ترتيب الدوري على ScoreX90\n\nشكون عندو أكبر حظوظ للقب؟ 👀\n\n#ScoreX90 #Football #Standings`; }
+init();
+</script>
+</body>
+</html>
